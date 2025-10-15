@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Discovery - Descubra Jogos Incríveis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎮</span>
+                    <h1>HONKA</h1>
+                </div>
+                <p class="tagline">Descubra jogos incríveis para todas as plataformas</p>
+            </div>
+        </header>
+
+        <!-- API Key Setup -->
+        <div id="apiKeySetup" class="api-key-setup">
+            <div class="setup-card">
+                <h2>🔑 Configuração da API</h2>
+                <p>Para usar este aplicativo, você precisa de uma chave da API RAWG.</p>
+                <div class="setup-steps">
+                    <ol>
+                        <li>Acesse <a href="https://rawg.io/apidocs" target="_blank">RAWG API</a></li>
+                        <li>Crie uma conta gratuita</li>
+                        <li>Obtenha sua chave de API</li>
+                        <li>Cole a chave no campo abaixo</li>
+                    </ol>
+                </div>
+                <div class="api-input-group">
+                    <input type="text" id="apiKeyInput" placeholder="Cole sua chave de API aqui" autocomplete="off">
+                    <button id="saveApiKey" class="save-btn">💾 Salvar</button>
+                </div>
+                <p class="demo-note">
+                    <strong>Modo Demo:</strong> Você pode usar o aplicativo sem API key para ver dados simulados.
+                    <button id="useDemoMode" class="demo-btn">🎭 Usar Modo Demo</button>
+                </p>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="main-app hidden">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-card">
+                    <h2>🔍 Buscar Jogos</h2>
+                    <form id="searchForm" class="search-form">
+                        <div class="main-search-controls">
+                            <input type="text" id="searchInput" placeholder="Digite o nome do jogo (ex: The Witcher 3)"
+                                required>
+                            <button type="button" id="toggleFiltersBtn" class="filter-btn">
+                                ⚙️ Filtros
+                            </button>
+                        </div>
+
+                        <div id="advancedFilters" class="advanced-filters-container">
+                            <select id="platformSelect">
+                                <option value="">Todas as plataformas</option>
+                                <option value="4">PC</option>
+                                <option value="18">PlayStation 4</option>
+                                <option value="187">PlayStation 5</option>
+                                <option value="1">Xbox One</option>
+                                <option value="186">Xbox Series S/X</option>
+                                <option value="7">Nintendo Switch</option>
+                                <option value="3">iOS</option>
+                                <option value="21">Android</option>
+                            </select>
+                            <select id="genreSelect">
+                                <option value="">Todos os gêneros</option>
+                                <option value="action">Ação</option>
+                                <option value="indie">Indie</option>
+                                <option value="adventure">Aventura</option>
+                                <option value="role-playing-games-rpg">RPG</option>
+                                <option value="strategy">Estratégia</option>
+                                <option value="shooter">Tiro</option>
+                                <option value="casual">Casual</option>
+                                <option value="simulation">Simulação</option>
+                                <option value="puzzle">Puzzle</option>
+                                <option value="arcade">Arcade</option>
+                                <option value="platformer">Plataforma</option>
+                                <option value="racing">Corrida</option>
+                                <option value="massively-multiplayer">MMO</option>
+                                <option value="sports">Esportes</option>
+                                <option value="fighting">Luta</option>
+                                <option value="family">Família</option>
+                                <option value="board-games">Tabuleiro</option>
+                                <option value="educational">Educativo</option>
+                                <option value="card">Cartas</option>
+                            </select>
+                            <select id="orderingSelect">
+                                <option value="-rating">Melhor Avaliação</option>
+                                <option value="-released">Mais Recentes</option>
+                                <option value="-added">Mais Populares</option>
+                                <option value="-metacritic">Melhor Metacritic</option>
+                                <option value="name">Nome (A-Z)</option>
+                                <option value="-name">Nome (Z-A)</option>
+                            </select>
+                            <div class="date-inputs">
+                                <input type="date" id="startDate" title="Data inicial de lançamento">
+                                <input type="date" id="endDate" title="Data final de lançamento">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="searchBtn">
+                            <span id="searchText">🔍 Buscar Jogos</span>
+                            <span id="searchLoading" class="hidden">⏳ Buscando...</span>
+                        </button>
+                    </form>
+                    <div class="api-status">
+                        <span id="apiStatus" class="status-demo">🎭 Modo Demo</span>
+                        <button id="changeApiKey" class="change-api-btn">🔑 Alterar API Key</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Genres -->
+            <div class="quick-genres">
+                <h3>🎯 Gêneros Populares</h3>
+                <div class="genre-buttons">
+                    <button class="genre-btn" data-genre="action">⚔️ Ação</button>
+                    <button class="genre-btn" data-genre="adventure">🗺️ Aventura</button>
+                    <button class="genre-btn" data-genre="role-playing-games-rpg">🧙‍♂️ RPG</button>
+                    <button class="genre-btn" data-genre="shooter">🔫 Tiro</button>
+                    <button class="genre-btn" data-genre="strategy">🧠 Estratégia</button>
+                    <button class="genre-btn" data-genre="indie">💎 Indie</button>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden">
+                <p>❌ Erro ao buscar jogos. Tente novamente.</p>
+            </div>
+
+            <!-- Loading -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="loading-spinner"></div>
+                <p>Carregando jogos...</p>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h3 id="resultsTitle">🎮 Resultados da Busca</h3>
+                    <div class="results-info">
+                        <span id="resultsCount" class="results-badge">0 jogos encontrados</span>
+                        <div class="view-options">
+                            <button id="gridViewBtn" class="view-btn active" title="Visualização em grade">
+                                <span>⊞</span>
+                            </button>
+                            <button id="listViewBtn" class="view-btn" title="Visualização em lista">
+                                <span>☰</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="gamesContainer" class="games-container grid-view">
+                    <!-- Game cards will be inserted here -->
+                </div>
+                <div class="pagination">
+                    <button id="prevPage" class="pagination-btn" disabled>← Anterior</button>
+                    <span id="pageInfo" class="page-info">Página 1</span>
+                    <button id="nextPage" class="pagination-btn">Próxima →</button>
+                </div>
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" class="no-results hidden">
+                <div class="no-results-icon">🎮</div>
+                <h3>Nenhum jogo encontrado</h3>
+                <p>Tente ajustar seus filtros de busca ou usar palavras-chave diferentes.</p>
+                <button id="clearFilters" class="clear-filters-btn">🗑️ Limpar Filtros</button>
+            </div>
+
+            <!-- Game Detail Modal -->
+            <div id="gameModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle">Detalhes do Jogo</h2>
+                        <button id="closeModal" class="close-btn">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modalContent">
+                            <!-- Game details will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dados fornecidos pela <a href="https://rawg.io/" target="_blank">RAWG API</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
